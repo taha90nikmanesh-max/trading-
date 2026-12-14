@@ -19,9 +19,9 @@ async function requestJson(url,headers,body){const r=await fetch(url,{method:"PO
 async function ask(agent,key,prompt){
  if(!key)throw Error("کلید "+agent.name+" وارد نشده است.");
  let d;
- if(agent.provider==="openai")d=await requestJson("https://api.openai.com/v1/chat/completions",{authorization:"Bearer "+key},{model:agent.model,messages:[{role:"user",content:prompt}],temperature:0.7});
+ if(agent.provider==="openai")d=await requestJson("https://api.openai.com/v1/chat/completions",{authorization:"Bearer "+key},{model:agent.model,messages:[{role:"user",content:prompt}]});
  else if(agent.provider==="xai")d=await requestJson("https://api.x.ai/v1/chat/completions",{authorization:"Bearer "+key},{model:agent.model,messages:[{role:"user",content:prompt}],temperature:0.7});
- else if(agent.provider==="deepseek")d=await requestJson("https://api.deepseek.com/chat/completions",{authorization:"Bearer "+key},{model:agent.model,messages:[{role:"user",content:prompt}],temperature:0.7});
+ else if(agent.provider==="deepseek")d=await requestJson("https://api.deepseek.com/chat/completions",{authorization:"Bearer "+key},{model:agent.model,messages:[{role:"user",content:prompt}],thinking:{type:"disabled"}});
  else if(agent.provider==="google")d=await requestJson("https://generativelanguage.googleapis.com/v1beta/models/"+agent.model+":generateContent?key="+encodeURIComponent(key),{}, {contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.7}});
  else d=await requestJson("https://api.anthropic.com/v1/messages",{ "x-api-key":key,"anthropic-version":"2023-06-01"},{model:agent.model,max_tokens:300,messages:[{role:"user",content:prompt}]});
  const answer=agent.provider==="google"?d.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n"):agent.provider==="anthropic"?d.content?.map(p=>p.text||"").join("\n"):d.choices?.[0]?.message?.content;
