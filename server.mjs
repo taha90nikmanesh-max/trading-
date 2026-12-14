@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 const ROOT=fileURLToPath(new URL(".",import.meta.url));
 const PORT=Number(process.env.PORT||3000);
 const agents=[
- {id:"hoshang",name:"هوشنگ تحلیل",provider:"openai",model:"gpt-4o-mini",role:"هماهنگ‌کننده و تحلیل‌گر؛ مسئله را روشن و منظم کن."},
- {id:"ghazi",name:"علی قاضی",provider:"xai",model:"grok-3-mini",role:"منتقد سخت‌گیر؛ فرض‌ها و ایرادهای استدلال را پیدا کن."},
- {id:"ria",name:"ریا نام بازی",provider:"deepseek",model:"deepseek-chat",role:"تحلیل‌گر منطقی؛ واقعیت، فرض و عدم‌قطعیت را از هم جدا کن."},
- {id:"nokhod",name:"نخود هر آش",provider:"google",model:"gemini-2.5-flash",role:"ایده‌پرداز؛ دیدگاه‌ها و احتمال‌های جایگزین را مطرح کن."},
- {id:"mokhalef",name:"من همیشه مخالف",provider:"anthropic",model:"claude-3-5-haiku-latest",role:"وکیل مخالف؛ قوی‌ترین استدلال مخالف را ارائه کن، حتی اگر با بقیه موافقی."}
+ {id:"hoshang",name:"هوشنگ تحلیل",provider:"openai",model:"gpt-5.4-mini",role:"هماهنگ‌کننده و تحلیل‌گر؛ مسئله را روشن و منظم کن."},
+ {id:"ghazi",name:"علی قاضی",provider:"xai",model:"grok-4.7",role:"منتقد سخت‌گیر؛ فرض‌ها و ایرادهای استدلال را پیدا کن."},
+ {id:"ria",name:"ریا نام بازی",provider:"deepseek",model:"deepseek-v4-flash",role:"تحلیل‌گر منطقی؛ واقعیت، فرض و عدم‌قطعیت را از هم جدا کن."},
+ {id:"nokhod",name:"نخود هر آش",provider:"google",model:"gemini-3.8-flash",role:"ایده‌پرداز؛ دیدگاه‌ها و احتمال‌های جایگزین را مطرح کن."},
+ {id:"mokhalef",name:"من همیشه مخالف",provider:"anthropic",model:"claude-haiku-5-5",role:"وکیل مخالف؛ قوی‌ترین استدلال مخالف را ارائه کن، حتی اگر با بقیه موافقی."}
 ];
 const guardrail="فقط فارسی محاوره‌ای و روشن صحبت کن. این محیط آموزشی و شبیه‌سازی است: دستور خرید یا فروش، سیگنال اجرایی، نقطه ورود/خروج، حد سود/ضرر شخصی‌سازی‌شده نده و هیچ معامله‌ای اجرا نکن. درباره مفاهیم و سناریوهای فرضی توضیح بده و عدم‌قطعیت را بگو. پاسخ کوتاه و مناسب شنیدن با صدا باشد.";
 const send=(res,status,data)=>{res.writeHead(status,{"content-type":"application/json; charset=utf-8","cache-control":"no-store"});res.end(JSON.stringify(data));};
