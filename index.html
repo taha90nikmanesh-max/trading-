@@ -1,116 +1,28 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اتاق گفت‌وگوی هوش مصنوعی</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Trading Council</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--line:#293952;--text:#edf3ff;--muted:#9aabc3;--accent:#5b9cff;--green:#42c99a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#172b49 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 system-ui,Tahoma,Arial}
-header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0b1220dd;position:sticky;top:0;z-index:2}
-.brand{font-weight:800;font-size:18px}.brand span{color:var(--accent)}.status{color:var(--green);font-size:13px}
-main{max-width:1250px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:1fr 310px;gap:18px}
-.panel{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.panelhead h2{font-size:16px;margin:0}.sub{color:var(--muted);font-size:12px}
-.stage{padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.person{min-height:120px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
-.person .avatar{width:38px;height:38px;border-radius:12px;background:#263d5d;display:grid;place-items:center;font-weight:800;color:#b9d4ff}
-.person .name{font-weight:700;margin-top:8px}.person .role{font-size:12px;color:var(--muted)}
-.person.host{border-color:#477bc4}.person.active{box-shadow:0 0 0 1px var(--accent) inset}
-.transcript{height:360px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:90%;padding:11px 14px;border:1px solid var(--line);background:#17243a;border-radius:14px}
-.msg.mine{align-self:flex-start;background:#17345a;border-color:#315d91}.msg .who{font-size:12px;color:#a9c9f8;font-weight:700;margin-bottom:4px}
-.composer{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px}
-input{min-width:0;flex:1;background:#0b1424;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font:inherit}
-button{border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:white;font:inherit;font-weight:700;cursor:pointer}
-button.secondary{background:#26364e}button:disabled{opacity:.5;cursor:not-allowed}
-.controls{display:flex;justify-content:center;gap:10px;padding:14px;border-top:1px solid var(--line);flex-wrap:wrap}
-.notice{margin:14px 18px;padding:11px 13px;background:#332b18;border:1px solid #69552b;color:#f5d99a;border-radius:12px;font-size:12px}
-.side{padding:16px}.side h3{margin:0 0 12px;font-size:15px}.agent{padding:12px 0;border-bottom:1px solid var(--line)}.agent:last-child{border:0}.agent b{display:block}.agent small{color:var(--muted)}
-.tag{font-size:11px;color:#a9c9f8;background:#1d3554;border-radius:20px;padding:3px 8px}
-@media(max-width:850px){main{grid-template-columns:1fr}.stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.stage{grid-template-columns:1fr 1fr}.transcript{height:300px}header{padding:0 12px}}
-</style>
-</head>
-<body>
-<header><div class="brand">AI <span>Trading Room</span></div><div class="status" id="connectionStatus">● بررسی اتصال...</div></header>
-<main>
-<section class="panel">
- <div class="panelhead"><div><h2>جلسه گروهی</h2><div class="sub">تو میزبان جلسه‌ای؛ پیام‌ها را بفرست و پاسخ‌ها را بشنو</div></div><span class="tag">نسخه اولیه</span></div>
- <div class="stage">
-  <div class="person host"><div class="avatar">ش</div><div><div class="name">شما · میزبان</div><div class="role">مدیر جلسه</div></div></div>
-  <div class="person"><div class="avatar">هـ</div><div><div class="name">هوشنگ تحلیل</div><div class="role">شخصیت ChatGPT</div></div></div>
-  <div class="person"><div class="avatar">ع</div><div><div class="name">علی قاضی</div><div class="role">شخصیت Grok</div></div></div>
-  <div class="person"><div class="avatar">ر</div><div><div class="name">ریا نام بازی</div><div class="role">شخصیت DeepSeek</div></div></div>
-  <div class="person"><div class="avatar">ن</div><div><div class="name">نخود هر آش</div><div class="role">شخصیت Gemini</div></div></div>
-  <div class="person"><div class="avatar">م</div><div><div class="name">من همیشه مخالف</div><div class="role">شخصیت Claude</div></div></div>
- </div>
- <div class="notice">پاسخ واقعی فقط از مدل‌هایی می‌آید که کلید API آن‌ها روی سرور تنظیم شده باشد. پاسخ‌ها به‌ترتیب خوانده می‌شوند؛ صدای فارسی به پشتیبانی مرورگر و ویندوز بستگی دارد. این پروژه آموزشی است و معامله واقعی انجام نمی‌دهد.</div>
- <div class="panelhead"><div><h2>گفت‌وگوی زنده</h2><div class="sub">متن جلسه و گفتار مرورگر</div></div><button class="secondary" id="clearBtn">پاک‌کردن</button></div>
- <div class="transcript" id="transcript" aria-live="polite">
-  <div class="msg"><div class="who">راهنمای اتاق</div>سلام! موضوع جلسه را بنویس. برای تست می‌توانی از دکمه میکروفون استفاده کنی؛ پشتیبانی گفتار به مرورگر بستگی دارد.</div>
- </div>
- <form class="composer" id="chatForm"><input id="message" autocomplete="off" placeholder="پیامت را برای اعضای جلسه بنویس..." aria-label="پیام"><button type="submit">ارسال</button></form>
- <div class="controls"><button id="micBtn" class="secondary">🎙️ شروع گفتار</button><button id="readBtn" class="secondary">🔊 خواندن آخرین پیام</button><button id="stopBtn" class="secondary">⏹ توقف صدا</button></div>
-</section>
-<aside class="panel"><div class="panelhead"><div><h2>اعضای جلسه</h2><div class="sub">نقش‌های تعریف‌شده</div></div></div><div class="side">
- <h3>اعضای هوش مصنوعی</h3>
- <div class="agent"><b>هوشنگ تحلیل</b><small>پرسش‌گر و توضیح‌دهنده</small></div>
- <div class="agent"><b>علی قاضی</b><small>منتقد و بررسی‌کننده فرض‌ها</small></div>
- <div class="agent"><b>ریا نام بازی</b><small>بررسی‌گر داده و سناریو</small></div>
- <div class="agent"><b>نخود هر آش</b><small>ارائه دیدگاه جایگزین</small></div>
- <div class="agent"><b>من همیشه مخالف</b><small>طرح مخالفت و پیدا کردن ایرادها</small></div>
- <div class="notice" style="margin:18px 0 0">برای پاسخ واقعی، کلید API سرویس‌ها را فقط در فایل محلی .env روی رایانه خودت وارد کن؛ هرگز کلیدها را در GitHub یا این صفحه ننویس.</div>
-</div></aside>
-</main>
+:root{color-scheme:dark;font-family:Tahoma,system-ui;background:#080e19;color:#eef4ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3760,#080e19 65%);min-height:100vh}header{padding:20px 24px;border-bottom:1px solid #263650;display:flex;justify-content:space-between;align-items:center}h1{font-size:20px;margin:0}#status{font-size:12px;color:#8fb6ee}main{max-width:1000px;margin:35px auto;padding:0 18px}.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.person{background:#111d30;border:1px solid #293d5b;border-radius:18px;padding:20px;min-height:125px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.person.active{border-color:#65a8ff;box-shadow:0 0 25px #347bd944}.avatar{font-size:26px}.name{font-weight:bold;margin-top:8px}.role{font-size:12px;color:#91a5c1;margin-top:5px}.center{margin:24px auto 0;text-align:center;background:#101b2c;border:1px solid #293d5b;border-radius:22px;padding:30px}.orb{width:120px;height:120px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 35% 30%,#7fc4ff,#2560a4 55%,#102746);box-shadow:0 0 45px #398bdb55;display:grid;place-items:center;font-size:42px}.orb.listening{animation:pulse 1.2s infinite}.orb.speaking{box-shadow:0 0 60px #31c9a477}@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 65px #55aaff99}}.hint{color:#9db0ca;font-size:13px;min-height:24px}button{border:0;border-radius:14px;padding:15px 23px;font:inherit;font-weight:bold;cursor:pointer;background:#347ed0;color:white;margin:6px}button.secondary{background:#263850}button:disabled{opacity:.45;cursor:not-allowed}.privacy{font-size:11px;color:#8294ad;line-height:1.9;margin-top:18px}@media(max-width:650px){.stage{grid-template-columns:repeat(2,1fr)}header{padding:15px}.center{padding:22px 10px}}
+</style></head><body>
+<header><h1>🎙️ AI Trading Council</h1><div id="status">در حال بررسی موتور محلی...</div></header>
+<main><section class="stage" id="stage">
+<div class="person"><div class="avatar">🧠</div><div><div class="name">هوشنگ تحلیل</div><div class="role">هماهنگ‌کننده و تحلیل‌گر</div></div></div>
+<div class="person"><div class="avatar">⚖️</div><div><div class="name">علی قاضی</div><div class="role">منتقد سخت‌گیر</div></div></div>
+<div class="person"><div class="avatar">🔎</div><div><div class="name">ریا نام بازی</div><div class="role">تحلیل‌گر منطقی</div></div></div>
+<div class="person"><div class="avatar">💡</div><div><div class="name">نخود هر آش</div><div class="role">ایده‌پرداز</div></div></div>
+<div class="person"><div class="avatar">🛡️</div><div><div class="name">من همیشه مخالف</div><div class="role">وکیل مخالف</div></div></div>
+<div class="person"><div class="avatar">🎧</div><div><div class="name">تو</div><div class="role">میزبان جلسه</div></div></div></section>
+<section class="center"><div class="orb" id="orb">🎙️</div><div class="hint" id="hint">برای شروع، دکمه میکروفون را بزن و صحبت کن.</div>
+<button id="mic">🎙️ شروع صحبت</button><button class="secondary" id="stop">⏹ قطع صدا</button>
+<div class="privacy">این نسخه پاسخ‌ها را به‌صورت صوتی پخش می‌کند و متن مکالمه را روی صفحه نشان نمی‌دهد. پنج شخصیت از یک مدل محلی مشترک استفاده می‌کنند. برای تشخیص گفتار ممکن است مرورگر به اینترنت نیاز داشته باشد. کاربرد این اتاق آموزشی و شبیه‌سازی است، نه ارائه دستور معامله واقعی.</div></section></main>
 <script>
-const $=s=>document.querySelector(s), transcript=$('#transcript');
-let lastSpeech='', voices=[];
-const speechSupported='speechSynthesis' in window;
-function loadVoices(){voices=speechSupported?speechSynthesis.getVoices():[]}
-if(speechSupported){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
-fetch('/api/status').then(r=>r.json()).then(data=>{const ready=(data.agents||[]).filter(a=>a.configured).length;$('#connectionStatus').textContent=ready+' از ۵ مدل آماده اتصال';}).catch(()=>{$('#connectionStatus').textContent='● سرور اجرا نشده';});
-function addMessage(name,text,mine=false){const box=document.createElement('div');box.className='msg'+(mine?' mine':'');const who=document.createElement('div');who.className='who';who.textContent=name;const body=document.createElement('div');body.textContent=text;box.append(who,body);transcript.append(box);transcript.scrollTop=transcript.scrollHeight;lastSpeech=name+' می‌گوید: '+text;return body}
-function speak(text,index=0){
- if(!speechSupported)return Promise.resolve();
- return new Promise(resolve=>{
-  const utterance=new SpeechSynthesisUtterance(text);utterance.lang='fa-IR';
-  const persian=voices.filter(v=>(v.lang||'').toLowerCase().startsWith('fa'));
-  const choices=persian.length?persian:voices;
-  if(choices.length)utterance.voice=choices[index%choices.length];
-  utterance.rate=[0.94,1.02,0.98,1.06,0.90][index%5];
-  utterance.pitch=[1.05,0.88,1.0,1.12,0.94][index%5];
-  utterance.onend=resolve;utterance.onerror=resolve;speechSynthesis.speak(utterance);
- });
-}
-let speakingQueue=[];
-async function speakResults(results){
- for(let i=0;i<results.length;i++){if(!speakingQueue.length)break;const r=results[i];await speak(r.name+' می‌گوید. '+r.answer,i)}
- speakingQueue=[];
-}
-$('#chatForm').addEventListener('submit',async e=>{
- e.preventDefault();const value=$('#message').value.trim();if(!value)return;
- if(speechSupported)speechSynthesis.cancel();speakingQueue=[true];
- addMessage('شما',value,true);$('#message').value='';
- const submit=$('#chatForm button');submit.disabled=true;submit.textContent='در حال گفت‌وگو...';
- try{
-  const response=await fetch('/api/meeting',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({message:value})});
-  const data=await response.json();
-  if(!response.ok){addMessage('وضعیت اتصال',data.error||'اتصال برقرار نشد.');return}
-  for(const result of data.results||[])addMessage(result.name,result.answer);
-  if(data.results?.length){addMessage('راهنمای اتاق','پاسخ‌ها به‌ترتیب با صدای مرورگر خوانده می‌شوند.');await speakResults(data.results)}
- }catch(error){addMessage('خطای سرور','به سرور وصل نشدیم. مطمئن شو برنامه را با دستور npm start اجرا کرده‌ای.');}
- finally{submit.disabled=false;submit.textContent='ارسال';}
-});
-$('#clearBtn').onclick=()=>{transcript.replaceChildren();lastSpeech='';if(speechSupported)speechSynthesis.cancel();speakingQueue=[]};
-$('#readBtn').onclick=()=>{if(!lastSpeech)return;if(speechSupported)speechSynthesis.cancel();speak(lastSpeech,0)};
-$('#stopBtn').onclick=()=>{if(speechSupported)speechSynthesis.cancel();speakingQueue=[]};
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition;
-if(SpeechRecognition){
- recognition=new SpeechRecognition();recognition.lang='fa-IR';recognition.interimResults=false;recognition.continuous=false;
- recognition.onresult=e=>{$('#message').value=e.results[0][0].transcript};
- recognition.onend=()=>{$('#micBtn').textContent='🎙️ شروع گفتار';if($('#message').value.trim())$('#chatForm').requestSubmit()};
- $('#micBtn').onclick=()=>{try{if(speechSupported)speechSynthesis.cancel();recognition.start();$('#micBtn').textContent='🎙️ در حال گوش‌دادن...'}catch(e){addMessage('راهنما','اجازه استفاده از میکروفون را در مرورگر فعال کن.')}};
-}else{$('#micBtn').disabled=true;$('#micBtn').title='این مرورگر از تشخیص گفتار پشتیبانی نمی‌کند';}
-</script>
-</body></html>
+const $=s=>document.querySelector(s),orb=$("#orb"),hint=$("#hint"),people=[...document.querySelectorAll(".person")];
+let busy=false,recognition=null,voices=[];
+function loadVoices(){voices=speechSynthesis.getVoices()}loadVoices();speechSynthesis.onvoiceschanged=loadVoices;
+async function status(){try{const r=await fetch("/api/status"),d=await r.json();$("#status").textContent=d.installed?"موتور محلی وصل است · "+d.model:"Ollama هنوز اجرا نشده";}catch{$("#status").textContent="سرور در دسترس نیست";}}status();
+function say(text,i){return new Promise(resolve=>{const u=new SpeechSynthesisUtterance(text);u.lang="fa-IR";const fa=voices.filter(v=>(v.lang||"").toLowerCase().startsWith("fa"));if(fa.length)u.voice=fa[i%fa.length];u.rate=[.94,1.02,.98,1.06,.9][i];u.pitch=[1.08,.88,1,1.16,.94][i];u.onend=resolve;u.onerror=resolve;speechSynthesis.speak(u);});}
+function stopAll(){if(recognition){try{recognition.abort()}catch{}}speechSynthesis.cancel();busy=false;people.forEach(p=>p.classList.remove("active"));orb.className="orb";hint.textContent="صدا متوقف شد. هر وقت آماده‌ای دوباره صحبت کن.";$("#mic").disabled=false;}
+async function submitVoice(message){if(busy)return;busy=true;$("#mic").disabled=true;orb.className="orb speaking";hint.textContent="پنج شخصیت در حال آماده‌کردن پاسخ صوتی هستند...";try{const r=await fetch("/api/meeting",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({message})});const d=await r.json();if(!r.ok)throw Error(d.error||"خطا در اتصال");for(let i=0;i<d.results.length;i++){if(!busy)break;people.forEach(p=>p.classList.remove("active"));people[i].classList.add("active");orb.className="orb speaking";hint.textContent=d.results[i].name+" در حال صحبت است...";await say(d.results[i].answer,i);} }catch(e){hint.textContent=e.message;await say(e.message,0);}finally{busy=false;people.forEach(p=>p.classList.remove("active"));orb.className="orb";$("#mic").disabled=false;if(!recognition)hint.textContent="برای گفت‌وگوی بعدی دوباره میکروفون را بزن."}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){recognition=new SR();recognition.lang="fa-IR";recognition.continuous=false;recognition.interimResults=false;recognition.onstart=()=>{orb.className="orb listening";hint.textContent="دارم گوش می‌دهم؛ صحبت کن...";$("#mic").disabled=true};recognition.onresult=e=>{const t=e.results[0][0].transcript;hint.textContent="گفتارت دریافت شد؛ اعضا در حال پاسخ‌اند.";submitVoice(t)};recognition.onerror=e=>{hint.textContent="میکروفون یا تشخیص گفتار در دسترس نیست: "+e.error;$("#mic").disabled=false;orb.className="orb"};recognition.onend=()=>{if(!busy)$("#mic").disabled=false};$("#mic").onclick=()=>{try{recognition.start()}catch{hint.textContent="یک لحظه صبر کن و دوباره بزن."}};}else{$("#mic").disabled=true;hint.textContent="این مرورگر تشخیص گفتار را پشتیبانی نمی‌کند؛ از Chrome یا Edge به‌روز استفاده کن."}
+$("#stop").onclick=stopAll;
+</script></body></html>
