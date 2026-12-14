@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اتاق گفت‌وگوی هوش مصنوعی</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--line:#293952;--text:#edf3ff;--muted:#9aabc3;--accent:#5b9cff;--green:#42c99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#172b49 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 system-ui,Tahoma,Arial}
+header{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#0b1220dd;position:sticky;top:0;z-index:2}
+.brand{font-weight:800;font-size:18px}.brand span{color:var(--accent)}.status{color:var(--green);font-size:13px}
+main{max-width:1250px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:1fr 310px;gap:18px}
+.panel{background:linear-gradient(180deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.panelhead h2{font-size:16px;margin:0}.sub{color:var(--muted);font-size:12px}
+.stage{padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.person{min-height:120px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.person .avatar{width:38px;height:38px;border-radius:12px;background:#263d5d;display:grid;place-items:center;font-weight:800;color:#b9d4ff}
+.person .name{font-weight:700;margin-top:8px}.person .role{font-size:12px;color:var(--muted)}
+.person.host{border-color:#477bc4}.person.active{box-shadow:0 0 0 1px var(--accent) inset}
+.transcript{height:360px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:90%;padding:11px 14px;border:1px solid var(--line);background:#17243a;border-radius:14px}
+.msg.mine{align-self:flex-start;background:#17345a;border-color:#315d91}.msg .who{font-size:12px;color:#a9c9f8;font-weight:700;margin-bottom:4px}
+.composer{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px}
+input{min-width:0;flex:1;background:#0b1424;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font:inherit}
+button{border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:white;font:inherit;font-weight:700;cursor:pointer}
+button.secondary{background:#26364e}button:disabled{opacity:.5;cursor:not-allowed}
+.controls{display:flex;justify-content:center;gap:10px;padding:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.notice{margin:14px 18px;padding:11px 13px;background:#332b18;border:1px solid #69552b;color:#f5d99a;border-radius:12px;font-size:12px}
+.side{padding:16px}.side h3{margin:0 0 12px;font-size:15px}.agent{padding:12px 0;border-bottom:1px solid var(--line)}.agent:last-child{border:0}.agent b{display:block}.agent small{color:var(--muted)}
+.tag{font-size:11px;color:#a9c9f8;background:#1d3554;border-radius:20px;padding:3px 8px}
+@media(max-width:850px){main{grid-template-columns:1fr}.stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.stage{grid-template-columns:1fr 1fr}.transcript{height:300px}header{padding:0 12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">AI <span>Trading Room</span></div><div class="status">● اتاق محلی · حالت نمایشی</div></header>
+<main>
+<section class="panel">
+ <div class="panelhead"><div><h2>جلسه گروهی</h2><div class="sub">تو میزبان جلسه‌ای؛ پیام‌ها را بفرست و پاسخ‌ها را بشنو</div></div><span class="tag">نسخه اولیه</span></div>
+ <div class="stage">
+  <div class="person host"><div class="avatar">ش</div><div><div class="name">شما · میزبان</div><div class="role">مدیر جلسه</div></div></div>
+  <div class="person"><div class="avatar">هـ</div><div><div class="name">هوشنگ تحلیل</div><div class="role">شخصیت ChatGPT</div></div></div>
+  <div class="person"><div class="avatar">ع</div><div><div class="name">علی قاضی</div><div class="role">شخصیت Grok</div></div></div>
+  <div class="person"><div class="avatar">ر</div><div><div class="name">ریا نام بازی</div><div class="role">شخصیت DeepSeek</div></div></div>
+  <div class="person"><div class="avatar">ن</div><div><div class="name">نخود هر آش</div><div class="role">شخصیت Gemini</div></div></div>
+  <div class="person"><div class="avatar">م</div><div><div class="name">من همیشه مخالف</div><div class="role">شخصیت Claude</div></div></div>
+ </div>
+ <div class="notice">این پیش‌نمایش فقط رابط کاربری است. پاسخ شخصیت‌ها در این نسخه آزمایشی‌اند و به API واقعی مدل‌ها وصل نیستند. خروجی بازار صرفاً برای آموزش و شبیه‌سازی است؛ هیچ سفارش یا معامله واقعی انجام نمی‌شود.</div>
+ <div class="panelhead"><div><h2>گفت‌وگوی زنده</h2><div class="sub">متن جلسه و گفتار مرورگر</div></div><button class="secondary" id="clearBtn">پاک‌کردن</button></div>
+ <div class="transcript" id="transcript" aria-live="polite">
+  <div class="msg"><div class="who">راهنمای اتاق</div>سلام! موضوع جلسه را بنویس. برای تست می‌توانی از دکمه میکروفون استفاده کنی؛ پشتیبانی گفتار به مرورگر بستگی دارد.</div>
+ </div>
+ <form class="composer" id="chatForm"><input id="message" autocomplete="off" placeholder="پیامت را برای اعضای جلسه بنویس..." aria-label="پیام"><button type="submit">ارسال</button></form>
+ <div class="controls"><button id="micBtn" class="secondary">🎙️ شروع گفتار</button><button id="readBtn" class="secondary">🔊 خواندن آخرین پیام</button><button id="stopBtn" class="secondary">⏹ توقف صدا</button></div>
+</section>
+<aside class="panel"><div class="panelhead"><div><h2>اعضای جلسه</h2><div class="sub">نقش‌های تعریف‌شده</div></div></div><div class="side">
+ <h3>اعضای هوش مصنوعی</h3>
+ <div class="agent"><b>هوشنگ تحلیل</b><small>پرسش‌گر و توضیح‌دهنده</small></div>
+ <div class="agent"><b>علی قاضی</b><small>منتقد و بررسی‌کننده فرض‌ها</small></div>
+ <div class="agent"><b>ریا نام بازی</b><small>بررسی‌گر داده و سناریو</small></div>
+ <div class="agent"><b>نخود هر آش</b><small>ارائه دیدگاه جایگزین</small></div>
+ <div class="agent"><b>من همیشه مخالف</b><small>طرح مخالفت و پیدا کردن ایرادها</small></div>
+ <div class="notice" style="margin:18px 0 0">برای تبدیل این پیش‌نمایش به جلسه واقعی چندمدلی، باید اتصال امن سمت سرور و کلید API هر سرویس اضافه شود. کلیدها را داخل این فایل یا GitHub قرار نده.</div>
+</div></aside>
+</main>
+<script>
+const $=s=>document.querySelector(s), transcript=$('#transcript');
+let lastSpeech='';
+function addMessage(name,text,mine=false){const box=document.createElement('div');box.className='msg'+(mine?' mine':'');const who=document.createElement('div');who.className='who';who.textContent=name;const body=document.createElement('div');body.textContent=text;box.append(who,body);transcript.append(box);transcript.scrollTop=transcript.scrollHeight;lastSpeech=name+' می‌گوید: '+text;return body}
+$('#chatForm').addEventListener('submit',e=>{e.preventDefault();const value=$('#message').value.trim();if(!value)return;addMessage('شما',value,true);$('#message').value='';addMessage('راهنمای نسخه اولیه','پیامت ثبت شد. در این نسخه هنوز مدل‌های واقعی متصل نیستند؛ برای گفت‌وگوی واقعی باید APIها را در سرور امن راه‌اندازی کنیم.');});
+$('#clearBtn').onclick=()=>{transcript.replaceChildren();lastSpeech=''};
+$('#readBtn').onclick=()=>{if(!lastSpeech)return; speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lastSpeech))};
+$('#stopBtn').onclick=()=>speechSynthesis.cancel();
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition;
+if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang='fa-IR';recognition.interimResults=false;recognition.onresult=e=>{$('#message').value=e.results[0][0].transcript};recognition.onend=()=>$('#micBtn').textContent='🎙️ شروع گفتار';$('#micBtn').onclick=()=>{try{recognition.start();$('#micBtn').textContent='🎙️ در حال گوش‌دادن...'}catch(e){}}}
+else{$('#micBtn').disabled=true;$('#micBtn').title='این مرورگر از تشخیص گفتار پشتیبانی نمی‌کند'}
+</script>
+</body></html>
