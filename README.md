@@ -1,26 +1,47 @@
 # AI Trading Room
 
-A Persian, Google-Meet-inspired group discussion room prototype.
+اتاق گفت‌وگوی گروهی فارسی با پنج شخصیت هوش مصنوعی؛ کاربر میزبان جلسه است.
 
-## Current prototype
-- Responsive meeting-style participant layout.
-- User chat transcript.
-- Browser speech-to-text (where supported) and text-to-speech.
-- Requested participant display names:
-  - ChatGPT persona: هوشنگ تحلیل
-  - Grok persona: علی قاضی
-  - DeepSeek persona: ریا نام بازی
-  - Gemini persona: نخود هر آش
-  - Claude persona: من همیشه مخالف
+## اعضا
+- **هوشنگ تحلیل** — OpenAI / ChatGPT
+- **علی قاضی** — xAI / Grok
+- **ریا نام بازی** — DeepSeek
+- **نخود هر آش** — Google / Gemini
+- **من همیشه مخالف** — Anthropic / Claude
 
-## Important status
-This is a front-end prototype only. The AI participants are display personas, not connected model sessions. No API keys are included, no live market data is fetched, and no real trades or broker actions are supported. Any future market-related features should remain educational and simulated.
+## وضعیت نسخه 0.2
+- رابط جلسه فارسی و راست‌چین، چت کاربر، گفتار و خواندن متن با قابلیت‌های مرورگر.
+- سرور Node.js برای فراخوانی امن APIها؛ کلیدها در کد مرورگر قرار نمی‌گیرند.
+- ارسال یک پیام به تمام مدل‌های پیکربندی‌شده به‌صورت هم‌زمان و نمایش پاسخ‌ها به تفکیک عضو.
+- مسیر `/api/status` برای نمایش تعداد اتصال‌های پیکربندی‌شده.
+- اگر هیچ کلیدی تنظیم نشده باشد، سرور پیام راهنما می‌دهد و چیزی را به‌عنوان پاسخ واقعی جا نمی‌زند.
 
-## Run
-Open `index.html` in a modern browser. Microphone speech recognition depends on browser support and may require HTTPS or localhost.
+## راه‌اندازی محلی
+نیازمند Node.js نسخه 20.12 یا جدیدتر:
 
-## Next engineering steps
-1. Add a secure backend for model-provider API calls; never expose keys in browser code or commit them to GitHub.
-2. Add explicit user consent before microphone capture.
-3. Add real-time group turn-taking and interruption controls.
-4. Add a simulated discussion mode with source timestamps and disagreement summaries.
+1. مخزن را روی رایانه خود دریافت کن.
+2. فایل `.env.example` را به `.env` کپی کن.
+3. کلید API و نام مدل هر ارائه‌دهنده‌ای را که به آن دسترسی داری، فقط در فایل محلی `.env` قرار بده. لازم نیست هر پنج سرویس را هم‌زمان تنظیم کنی.
+4. در پوشه پروژه اجرا کن:
+
+```bash
+npm start
+```
+
+5. در مرورگر به `http://localhost:3000` برو.
+
+برای توسعه با راه‌اندازی مجدد خودکار: `npm run dev`.
+
+نام مدل‌های نمونه در `.env.example` صرفاً مقدار اولیه‌اند؛ پیش از استفاده، نام مدل پشتیبانی‌شده را در مستندات رسمی همان سرویس بررسی و در `.env` اصلاح کن.
+
+## امنیت
+- فایل `.env` در `.gitignore` قرار دارد؛ هرگز کلیدها را در GitHub، کد فرانت‌اند یا چت منتشر نکن.
+- برای میزبانی عمومی، HTTPS، احراز هویت، محدودیت نرخ درخواست و کنترل هزینه را پیش از انتشار اضافه کن.
+- فعلاً برنامه برای استفاده محلی و آزمایشی است و احراز هویت کاربر ندارد.
+
+## مرزهای کاربرد
+این پروژه ابزار آموزشی و شبیه‌سازی است. سیگنال اجرایی خریدوفروش، قیمت ورود یا خروج، حد سود و حد ضرر شخصی‌سازی‌شده تولید نمی‌کند و به بروکر وصل نیست؛ هیچ سفارش یا معامله واقعی انجام نمی‌دهد. پاسخ مدل‌ها ممکن است اشتباه یا متناقض باشد و باید مستقل بررسی شود.
+
+## API
+- `GET /api/status` — وضعیت پیکربندی ارائه‌دهنده‌ها
+- `POST /api/meeting` با بدنه JSON شامل `message` — ارسال پیام به مدل‌های پیکربندی‌شده
