@@ -49,7 +49,14 @@ const server=http.createServer(async(req,res)=>{
    if(prompt.length>4000)return send(res,400,{error:"پیام باید حداکثر ۴۰۰۰ نویسه باشد."});
    const ready=agents.filter(configured);
    if(!ready.length)return send(res,503,{error:"هنوز مدلی پیکربندی نشده. .env.example را به .env کپی کن و کلیدها را فقط روی سرور خودت وارد کن.",agents:agents.map(a=>({id:a.id,name:a.name,configured:false}))});
-   const results=await Promise.all(ready.map(a=>ask(a,prompt)));
+   const results=[];
+   for(const agent of ready){
+    const previous=results.filter(r=>r.status==="ok").map(r=>r.name+": "+r.answer).join("\\n\\n");
+    const roundPrompt=previous
+      ? prompt+"\\n\\nپاسخ‌های اعضای قبلی جلسه:\\n"+previous+"\\n\\nاکنون با توجه به موضوع و پاسخ‌های قبلی، نظر مستقل خودت را به فارسی بگو؛ اگر مخالفی دلیل بیاور."
+      : prompt+"\\n\\nنظر مستقل خودت را به فارسی بگو.";
+    results.push(await ask(agent,roundPrompt));
+   }
    return send(res,200,{results,note:"پاسخ‌ها مستقل‌اند و ممکن است اختلاف داشته باشند؛ آن‌ها را حقیقت قطعی تلقی نکن."});
   }catch(e){return send(res,400,{error:e.message||"درخواست نامعتبر است."});}
  }
