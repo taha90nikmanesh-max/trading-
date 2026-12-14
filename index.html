@@ -65,15 +65,52 @@ button.secondary{background:#26364e}button:disabled{opacity:.5;cursor:not-allowe
 </main>
 <script>
 const $=s=>document.querySelector(s), transcript=$('#transcript');
-let lastSpeech='';
-fetch('/api/status').then(r=>r.json()).then(data=>{const ready=(data.agents||[]).filter(a=>a.configured).length;$('#connectionStatus').textContent=ready+' از ۵ مدل پیکربندی شده';}).catch(()=>{$('#connectionStatus').textContent='● سرور اجرا نشده';});
+let lastSpeech='', voices=[];
+const speechSupported='speechSynthesis' in window;
+function loadVoices(){voices=speechSupported?speechSynthesis.getVoices():[]}
+if(speechSupported){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+fetch('/api/status').then(r=>r.json()).then(data=>{const ready=(data.agents||[]).filter(a=>a.configured).length;$('#connectionStatus').textContent=ready+' از ۵ مدل آماده اتصال';}).catch(()=>{$('#connectionStatus').textContent='● سرور اجرا نشده';});
 function addMessage(name,text,mine=false){const box=document.createElement('div');box.className='msg'+(mine?' mine':'');const who=document.createElement('div');who.className='who';who.textContent=name;const body=document.createElement('div');body.textContent=text;box.append(who,body);transcript.append(box);transcript.scrollTop=transcript.scrollHeight;lastSpeech=name+' می‌گوید: '+text;return body}
-$('#chatForm').addEventListener('submit',async e=>{e.preventDefault();const value=$('#message').value.trim();if(!value)return;addMessage('شما',value,true);$('#message').value='';const submit=$('#chatForm button');submit.disabled=true;submit.textContent='در حال ارسال...';try{const response=await fetch('/api/meeting',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({message:value})});const data=await response.json();if(!response.ok){addMessage('وضعیت اتصال',data.error||'اتصال برقرار نشد.');return}for(const result of data.results||[]){addMessage(result.name,result.answer);}}catch(error){addMessage('خطای سرور','به سرور وصل نشدیم. مطمئن شو برنامه را با دستور npm start اجرا کرده‌ای.');}finally{submit.disabled=false;submit.textContent='ارسال';}});
-$('#clearBtn').onclick=()=>{transcript.replaceChildren();lastSpeech=''};
-$('#readBtn').onclick=()=>{if(!lastSpeech)return; speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lastSpeech))};
-$('#stopBtn').onclick=()=>speechSynthesis.cancel();
+function speak(text,index=0){
+ if(!speechSupported)return Promise.resolve();
+ return new Promise(resolve=>{
+  const utterance=new SpeechSynthesisUtterance(text);utterance.lang='fa-IR';
+  const persian=voices.filter(v=>(v.lang||'').toLowerCase().startsWith('fa'));
+  const choices=persian.length?persian:voices;
+  if(choices.length)utterance.voice=choices[index%choices.length];
+  utterance.rate=[0.94,1.02,0.98,1.06,0.90][index%5];
+  utterance.pitch=[1.05,0.88,1.0,1.12,0.94][index%5];
+  utterance.onend=resolve;utterance.onerror=resolve;speechSynthesis.speak(utterance);
+ });
+}
+let speakingQueue=[];
+async function speakResults(results){
+ for(let i=0;i<results.length;i++){if(!speakingQueue.length)break;const r=results[i];await speak(r.name+' می‌گوید. '+r.answer,i)}
+ speakingQueue=[];
+}
+$('#chatForm').addEventListener('submit',async e=>{
+ e.preventDefault();const value=$('#message').value.trim();if(!value)return;
+ if(speechSupported)speechSynthesis.cancel();speakingQueue=[true];
+ addMessage('شما',value,true);$('#message').value='';
+ const submit=$('#chatForm button');submit.disabled=true;submit.textContent='در حال گفت‌وگو...';
+ try{
+  const response=await fetch('/api/meeting',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({message:value})});
+  const data=await response.json();
+  if(!response.ok){addMessage('وضعیت اتصال',data.error||'اتصال برقرار نشد.');return}
+  for(const result of data.results||[])addMessage(result.name,result.answer);
+  if(data.results?.length){addMessage('راهنمای اتاق','پاسخ‌ها به‌ترتیب با صدای مرورگر خوانده می‌شوند.');await speakResults(data.results)}
+ }catch(error){addMessage('خطای سرور','به سرور وصل نشدیم. مطمئن شو برنامه را با دستور npm start اجرا کرده‌ای.');}
+ finally{submit.disabled=false;submit.textContent='ارسال';}
+});
+$('#clearBtn').onclick=()=>{transcript.replaceChildren();lastSpeech='';if(speechSupported)speechSynthesis.cancel();speakingQueue=[]};
+$('#readBtn').onclick=()=>{if(!lastSpeech)return;if(speechSupported)speechSynthesis.cancel();speak(lastSpeech,0)};
+$('#stopBtn').onclick=()=>{if(speechSupported)speechSynthesis.cancel();speakingQueue=[]};
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;let recognition;
-if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang='fa-IR';recognition.interimResults=false;recognition.onresult=e=>{$('#message').value=e.results[0][0].transcript};recognition.onend=()=>$('#micBtn').textContent='🎙️ شروع گفتار';$('#micBtn').onclick=()=>{try{recognition.start();$('#micBtn').textContent='🎙️ در حال گوش‌دادن...'}catch(e){}}}
-else{$('#micBtn').disabled=true;$('#micBtn').title='این مرورگر از تشخیص گفتار پشتیبانی نمی‌کند'}
+if(SpeechRecognition){
+ recognition=new SpeechRecognition();recognition.lang='fa-IR';recognition.interimResults=false;recognition.continuous=false;
+ recognition.onresult=e=>{$('#message').value=e.results[0][0].transcript};
+ recognition.onend=()=>{$('#micBtn').textContent='🎙️ شروع گفتار';if($('#message').value.trim())$('#chatForm').requestSubmit()};
+ $('#micBtn').onclick=()=>{try{if(speechSupported)speechSynthesis.cancel();recognition.start();$('#micBtn').textContent='🎙️ در حال گوش‌دادن...'}catch(e){addMessage('راهنما','اجازه استفاده از میکروفون را در مرورگر فعال کن.')}};
+}else{$('#micBtn').disabled=true;$('#micBtn').title='این مرورگر از تشخیص گفتار پشتیبانی نمی‌کند';}
 </script>
 </body></html>
